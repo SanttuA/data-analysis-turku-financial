@@ -1,0 +1,97 @@
+defaults:
+  municipality_code: "853"
+  timeout_seconds: 30
+  user_agent: "turku-finance-pipeline/0.1 (+https://www.turku.fi)"
+
+sources:
+  tutkihallintoa_municipal_finance:
+    label: "Valtiokonttori / Tutkihallintoa municipal finance"
+    source_type: "html_discovery"
+    authority: "primary"
+    license: "official-public-source"
+    attribution: "Source: Valtiokonttori / Tutkihallintoa.fi."
+    terms_url: "https://www.tutkihallintoa.fi/avoimet-rajapinnat/"
+    base_url: "https://www.tutkihallintoa.fi/kuntien-ja-kuntayhtymien-talous/"
+    discovery_patterns:
+      - "api"
+      - "powerbi"
+      - "kuntien-ja-kuntayhtymien-talous"
+    notes: "Discover API or embedded report endpoints before using structured data."
+
+  statistics_finland_pxweb:
+    label: "Statistics Finland PxWeb"
+    source_type: "pxweb"
+    authority: "primary"
+    license: "CC BY 4.0"
+    attribution: "Source: Statistics Finland PxWeb, Kuntien talous ja toiminta and Kuntien avainluvut."
+    license_url: "https://creativecommons.org/licenses/by/4.0/"
+    terms_url: "https://stat.fi/en/services/statistical-data-services/open-data-and-interfaces"
+    base_url: "https://pxdata.stat.fi/PxWeb/api/v1/fi/"
+    catalog_paths:
+      - "Kuntien_avainluvut"
+      - "Kuntien_talous_ja_toiminta"
+
+  avoindata_ckan:
+    label: "Avoindata.fi / Suomi.fi Open Data CKAN"
+    source_type: "ckan"
+    authority: "primary"
+    license: "dataset-specific"
+    attribution: "Use the licence and attribution declared by each Avoindata.fi dataset. Current matched Turku population forecast dataset declares CC BY 4.0."
+    base_url: "https://avoindata.suomi.fi/data/api/3/action/"
+    organization_id: "turku"
+    package_queries:
+      - "ostolaskut"
+      - "väestöennuste"
+      - "talous"
+    notes: "Do not substitute Turku AMK purchase data for City of Turku invoices."
+
+  hilma:
+    label: "HILMA public procurement notices"
+    source_type: "html_config"
+    authority: "supporting"
+    license: "official-public-source"
+    attribution: "Source: HILMA / hankintailmoitukset.fi."
+    base_url: "https://www.hankintailmoitukset.fi/"
+    discovery_patterns:
+      - "searchEndpoint"
+      - "eformsSearchEndpoint"
+      - "procurementPlanSearchEndpoint"
+      - "swaggerEndpoint"
+
+  turku_reports:
+    label: "City of Turku financial reports"
+    source_type: "html_discovery"
+    authority: "primary"
+    license: "official-public-source"
+    attribution: "Source: City of Turku. Cite the specific report title and year when parsed report data are used."
+    base_url: "https://www.turku.fi/talous"
+    discovery_patterns:
+      - "talousarvio"
+      - "tilinpäätös"
+      - "osavuosikatsaus"
+      - "taloussuunnitelma"
+
+  verohallinto_tax:
+    label: "Verohallinto tax recipient services"
+    source_type: "html_discovery"
+    authority: "primary"
+    license: "official-public-source"
+    attribution: "Source: Verohallinto. Cite the specific statistic/table when parsed tax data are used."
+    base_url: "https://www.vero.fi/tietoa-verohallinnosta/tilastot/"
+    discovery_patterns:
+      - "veronsaajat"
+      - "kunnallisvero"
+      - "yhteisövero"
+      - "kiinteistövero"
+
+  kuntaliitto_tax_forecast:
+    label: "Kuntaliitto tax revenue forecast framework"
+    source_type: "html_discovery"
+    authority: "benchmark"
+    license: "official-public-source"
+    attribution: "Source: Kuntaliitto. Current configured endpoint returned HTTP 404 in the latest run, so no data from this source controls the analysis."
+    base_url: "https://www.kuntaliitto.fi/talous/verotus/verotuloennuste"
+    discovery_patterns:
+      - "verotuloennuste"
+      - "kunnallisvero"
+      - "yhteisövero"

@@ -1,0 +1,48 @@
+[project]
+name = "turku-finance"
+version = "0.1.0"
+description = "Reproducible data pipeline and forecasting workflow for City of Turku public financial data."
+readme = "README.md"
+requires-python = ">=3.14,<3.15"
+license = { file = "LICENSE" }
+classifiers = [
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3.14",
+]
+dependencies = [
+  "pyarrow>=18.0.0",
+  "pyyaml>=6.0.2",
+]
+
+[project.optional-dependencies]
+chronos = [
+  "chronos-forecasting>=2.2.2",
+]
+modeling = [
+  "numpy>=2.0.0",
+  "scikit-learn>=1.6.0",
+  "statsmodels>=0.14.0",
+]
+notebooks = [
+  "jupyter>=1.1.0",
+]
+
+[dependency-groups]
+dev = [
+  "pytest>=8.3.0",
+]
+
+[project.scripts]
+turku-finance = "turku_finance.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py314"

@@ -1,0 +1,64 @@
+defaults:
+  horizon_years: 5
+  municipality_code: "853"
+  quantiles: [0.1, 0.5, 0.9]
+  minimum_history_points:
+    baseline: 1
+    moving_average: 3
+    cagr: 3
+    exponential_smoothing: 6
+    arima: 8
+    explanatory_ml: 8
+    chronos2: 8
+
+scenarios:
+  low:
+    population_growth_multiplier: 0.75
+    employment_growth_multiplier: 0.75
+    tax_base_growth_multiplier: 0.8
+    inflation_multiplier: 0.8
+    investment_execution_rate: 0.85
+  baseline:
+    population_growth_multiplier: 1.0
+    employment_growth_multiplier: 1.0
+    tax_base_growth_multiplier: 1.0
+    inflation_multiplier: 1.0
+    investment_execution_rate: 1.0
+  high:
+    population_growth_multiplier: 1.25
+    employment_growth_multiplier: 1.25
+    tax_base_growth_multiplier: 1.2
+    inflation_multiplier: 1.2
+    investment_execution_rate: 1.15
+
+models:
+  baseline_last_actual:
+    enabled: true
+  moving_average:
+    enabled: true
+    window: 3
+  cagr_trend:
+    enabled: true
+    lookback: 5
+  exponential_smoothing:
+    enabled: true
+    optional_dependency: "statsmodels"
+  arima:
+    enabled: true
+    optional_dependency: "statsmodels"
+  regularized_regression:
+    enabled: true
+    optional_dependency: "scikit-learn"
+  random_forest:
+    enabled: true
+    optional_dependency: "scikit-learn"
+  gradient_boosting:
+    enabled: true
+    optional_dependency: "scikit-learn"
+  chronos2:
+    enabled: true
+    model_id: "amazon/chronos-2"
+    package: "chronos-forecasting>=2.2.2"
+    optional_dependency: "chronos"
+    allow_cpu: true
+    disable_on_runtime_error: true

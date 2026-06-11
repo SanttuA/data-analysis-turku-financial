@@ -1,0 +1,108 @@
+fact_schema:
+  - source_id
+  - source_url
+  - municipality_code
+  - period
+  - frequency
+  - metric_code
+  - metric_name
+  - value
+  - unit
+  - value_type
+  - provenance_hash
+  - missing_reason
+  - notes
+
+metrics:
+  operating_revenues:
+    label: "Operating revenues"
+    unit: "EUR"
+    preferred_sources: ["tutkihallintoa_municipal_finance", "statistics_finland_pxweb", "turku_reports"]
+  operating_expenses:
+    label: "Operating expenses"
+    unit: "EUR"
+    preferred_sources: ["tutkihallintoa_municipal_finance", "statistics_finland_pxweb", "turku_reports"]
+  personnel_costs:
+    label: "Personnel costs"
+    unit: "EUR"
+    preferred_sources: ["statistics_finland_pxweb", "turku_reports"]
+  service_purchases:
+    label: "Service purchases"
+    unit: "EUR"
+    preferred_sources: ["statistics_finland_pxweb", "turku_reports"]
+  materials:
+    label: "Materials, supplies and goods"
+    unit: "EUR"
+    preferred_sources: ["statistics_finland_pxweb", "turku_reports"]
+  rents:
+    label: "Rents"
+    unit: "EUR"
+    preferred_sources: ["turku_reports"]
+  other_operating_costs:
+    label: "Other operating costs"
+    unit: "EUR"
+    preferred_sources: ["statistics_finland_pxweb", "turku_reports"]
+  operating_margin:
+    label: "Operating margin / operating balance"
+    unit: "EUR"
+    preferred_sources: ["tutkihallintoa_municipal_finance", "turku_reports"]
+  annual_margin:
+    label: "Annual margin"
+    unit: "EUR"
+    preferred_sources: ["tutkihallintoa_municipal_finance", "turku_reports"]
+  tax_revenues:
+    label: "Tax revenues"
+    unit: "EUR"
+    preferred_sources: ["tutkihallintoa_municipal_finance", "verohallinto_tax", "turku_reports"]
+  municipal_income_tax:
+    label: "Municipal income tax"
+    unit: "EUR"
+    preferred_sources: ["statistics_finland_pxweb", "verohallinto_tax", "turku_reports"]
+  corporate_tax_share:
+    label: "Corporate tax share"
+    unit: "EUR"
+    preferred_sources: ["statistics_finland_pxweb", "verohallinto_tax", "turku_reports"]
+  property_tax:
+    label: "Property tax and other tax revenues"
+    unit: "EUR"
+    preferred_sources: ["statistics_finland_pxweb", "verohallinto_tax", "turku_reports"]
+  central_government_transfers:
+    label: "Central government transfers"
+    unit: "EUR"
+    preferred_sources: ["tutkihallintoa_municipal_finance", "turku_reports"]
+  investments:
+    label: "Gross investments"
+    unit: "EUR"
+    preferred_sources: ["tutkihallintoa_municipal_finance", "turku_reports", "hilma"]
+  net_investments:
+    label: "Net investments / own acquisition cost"
+    unit: "EUR"
+    preferred_sources: ["statistics_finland_pxweb", "turku_reports"]
+  investment_cash_flow:
+    label: "Investment cash flow"
+    unit: "EUR"
+    preferred_sources: ["statistics_finland_pxweb", "turku_reports"]
+  loan_stock:
+    label: "Loan stock / debt"
+    unit: "EUR"
+    preferred_sources: ["tutkihallintoa_municipal_finance", "turku_reports"]
+  debt_per_capita:
+    label: "Debt per capita"
+    unit: "EUR/person"
+    preferred_sources: ["tutkihallintoa_municipal_finance", "statistics_finland_pxweb"]
+  population:
+    label: "Population"
+    unit: "persons"
+    preferred_sources: ["statistics_finland_pxweb"]
+  employment:
+    label: "Employed resident workforce"
+    unit: "persons"
+    preferred_sources: ["statistics_finland_pxweb"]
+  employment_rate:
+    label: "Employment rate, age 20-64"
+    unit: "%"
+    preferred_sources: ["statistics_finland_pxweb"]
+  pupils_students:
+    label: "Pupils and students"
+    unit: "persons"
+    preferred_sources: ["turku_reports"]

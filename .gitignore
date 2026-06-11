@@ -1,0 +1,16 @@
+.uv-cache/
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+*.py[cod]
+
+# Generated pipeline artifacts. Keep directory placeholders and code tracked.
+data/raw/**
+!data/raw/.gitkeep
+data/processed/**
+!data/processed/.gitkeep
+outputs/**
+!outputs/.gitkeep
+reports/**
+!reports/.gitkeep
